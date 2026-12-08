@@ -1,0 +1,69 @@
+{
+  "macro": {
+    "global_obs_dim": 491,
+    "desc_dim": 369,
+    "input_dim": 860,
+    "base_obs_dim": 472,
+    "obs_card_cap": 140,
+    "relic_base": 294,
+    "deck_stats": {
+      "start": 472,
+      "end": 480,
+      "dim": 8
+    },
+    "keys": {
+      "start": 480,
+      "end": 483,
+      "dim": 3,
+      "ruby": 480,
+      "emerald": 481,
+      "sapphire": 482
+    },
+    "roles": {
+      "start": 483,
+      "end": 491,
+      "dim": 8
+    },
+    "descriptor": {
+      "start": 491,
+      "end": 860,
+      "dim": 369,
+      "OFF_DTYPE": 0,
+      "OFF_CARD": 5,
+      "VOCAB_CAP": 256,
+      "OFF_MROOM": 261,
+      "OFF_MLA1": 268,
+      "OFF_MLA2": 275,
+      "OFF_REST": 282,
+      "OFF_SITEM": 289,
+      "OFF_SPRICE": 294,
+      "OFF_EVID": 295,
+      "OFF_EOPT": 359,
+      "OFF_PASS": 367,
+      "OFF_CARD_UPG": 368
+    }
+  },
+  "battle": {
+    "obs_dim": 492,
+    "action_dim": 76,
+    "potion_slots": 5,
+    "potion_base": 50,
+    "end_turn_action": 75,
+    "hand_offset": 96,
+    "max_hand": 10,
+    "hand_token_dim": 8,
+    "monster_base": 256,
+    "monster_token_dim": 50,
+    "max_monsters": 4,
+    "monster0_critical_dims": {
+      "enrage": 258,
+      "thorns_sharp_hide": 267,
+      "strength": 271,
+      "metallicize": 273,
+      "vulnerable": 275,
+      "weak": 276,
+      "hp_ratio": 298,
+      "block_div_50": 299
+    }
+  }
+}

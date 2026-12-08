@@ -1,0 +1,50 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Large binary / generated artifacts
+checkpoints/
+logs/
+backups/
+decompiled/
+game/
+runs/
+dist/
+target/
+target_pgo/
+mod/build/
+mod/dist/
+mod/target/
+mod/lib/
+*.pyd
+*.dll
+*.so
+*.onnx
+*.onnx.*
+*.pt
+*.jar
+*.bak
+*.png
+
+# Real-game test instances (full game installs, multi-GB)
+_sts_instances/
+
+# Local tooling
+.claude/
+staging_attr_*.dll
+**/telemetry.jsonl
+**/obsdump*.jsonl
+sts_lightspeed/build*/
+.vscode/
+scratch/
+
+# regenerable build identity: stamped from the packaged ONNX by
+# scripts/stamp_buildinfo.py (a committed copy let a local build borrow a
+# deployment's tag and epoch, see scripts/stamp_buildinfo.py docstring)
+mod/src/main/resources/buildinfo.properties
+
+# regenerable run-value dataset (tools/collect_run_value_data.py)
+data/run_value_rows*.npz
+data/pretrain_macro_cf.jsonl

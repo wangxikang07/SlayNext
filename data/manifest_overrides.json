@@ -1,0 +1,68 @@
+{
+  "data/act3_loadouts.pt": {
+    "epoch": "fidelity38-act4-heart-epoch4",
+    "purpose": "24 canonical real Act-3 clear champion loadouts (deck, relics, hp, gold) for heart capability benchmarking",
+    "default_for": "tools/probe_heart_discrimination.py (--loadout-pool)",
+    "generated_by": "harvested from real champion runs"
+  },
+  "data/act3_loadouts_v2_eval.pt": {
+    "epoch": "fidelity38-act4-heart-epoch4",
+    "purpose": "18 held-out evaluation loadouts from independent champion runs for testing generalisation",
+    "default_for": "tools/eval_act4_heart.py (held-out evaluation)",
+    "generated_by": "tools/extract_act3_loadouts.py"
+  },
+  "data/act3_loadouts_v2_train.pt": {
+    "epoch": "fidelity38-act4-heart-epoch4",
+    "purpose": "24 training loadouts used for reverse curriculum and value fitting",
+    "default_for": "training reverse-curriculum",
+    "generated_by": "tools/extract_act3_loadouts.py"
+  },
+  "data/act3_loadouts_v2.pt": {
+    "epoch": "fidelity38-act4-heart-epoch4",
+    "purpose": "Combined 42 loadouts (train + eval pools) from Act-3 clears",
+    "default_for": "general loadout pool",
+    "generated_by": "tools/extract_act3_loadouts.py"
+  },
+  "data/act3_entry_loadouts.pt": {
+    "epoch": "fidelity38-act4-heart-epoch4",
+    "purpose": "Act 3 entry states for mid-run evaluation and curriculum testing",
+    "default_for": "act3 entry evaluation",
+    "generated_by": "tools/extract_act3_loadouts.py"
+  },
+  "data/run_value_model.pt": {
+    "epoch": "fidelity37-rollout-epoch3",
+    "purpose": "Trained RunValueNet weights (55-floor remaining value predictor)",
+    "default_for": "tools/probe_heart_discrimination.py (--run-value-path)",
+    "generated_by": "train_coevolution.py"
+  },
+  "data/run_value_rows_keys.npz": {
+    "epoch": "fidelity37-rollout-epoch3",
+    "purpose": "Cached training rows with key counters for RunValueNet training",
+    "default_for": "RunValueNet training",
+    "generated_by": "search_value.py"
+  },
+  "data/counterfactual_campfire_20261018pm.pt": {
+    "epoch": "fidelity38-act4-heart-epoch4",
+    "purpose": "Expert campfire demonstration dataset capturing high-leverage Recall choices",
+    "default_for": "train_coevolution.py (--counterfactual-file)",
+    "generated_by": "scripts/mine_counterfactual_replays.py"
+  },
+  "data/counterfactual_expert_trajectories.pt": {
+    "epoch": "fidelity38-act4-heart-epoch4",
+    "purpose": "MCTS-mined combat trajectories for floor 16/33 and elite fights",
+    "default_for": "expert demonstration replay",
+    "generated_by": "scripts/mine_counterfactual_replays.py"
+  },
+  "data/own_decks_all.pt": {
+    "epoch": "fidelity38-act4-heart-epoch4",
+    "purpose": "Decks harvested from agent's own successful runs",
+    "default_for": "champion deck pool initialization",
+    "generated_by": "tools/own_deck_heart_pool.py"
+  },
+  "data/deck_potential.json": {
+    "epoch": "fidelity38-act4-heart-epoch4",
+    "purpose": "PBRS potential coefficients fitted on champion deck features (note: potential currently set to 0.0 in ladder)",
+    "default_for": "train_coevolution.py (--macro-deck-potential)",
+    "generated_by": "tools/fit_deck_potential.py"
+  }
+}

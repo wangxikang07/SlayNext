@@ -1,0 +1,12 @@
+# Python dependencies for the Slay the Spire AI project
+# Install with: uv pip install --python .venv/Scripts/python.exe -r requirements.txt
+# CUDA PyTorch is installed separately (see docs), e.g.:
+#   uv pip install --python .venv/Scripts/python.exe --reinstall \
+#     "https://mirrors.aliyun.com/pytorch-wheels/cu121/torch-2.5.1%2Bcu121-cp312-cp312-win_amd64.whl"
+
+numpy>=1.26
+gymnasium>=1.0
+pytest>=8.0
+
+# Core ML (torch installed separately for CUDA support)
+# torch==2.5.1+cu121

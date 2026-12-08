@@ -1,0 +1,13 @@
+{
+  "modid": "stsai",
+  "name": "STS AI Controller",
+  "author_list": ["local"],
+  "description": "An AI that plays Slay the Spire using an ONNX policy network trained via MCTS self-play.",
+  "version": "0.1.0",
+  "sts_version": "07-31-2022",
+  "mts_version": "3.30.3",
+  "dependencies": ["basemod"],
+  "optional_dependencies": [],
+  "update_json": "",
+  "credits": "Local AI training project"
+}

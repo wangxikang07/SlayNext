@@ -1,0 +1,6 @@
+# Shell scripts must keep LF: a CRLF shebang is a "bad interpreter" on a fresh clone.
+*.sh text eol=lf
+# PowerShell and batch are Windows-native.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf

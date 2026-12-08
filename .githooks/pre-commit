@@ -1,0 +1,3 @@
+#!/bin/sh
+# SlayNext automated pre-commit hook
+"C:/made_in_AI/slay/.venv/Scripts/python.exe" scripts/precommit.py

@@ -1,0 +1,61 @@
+# STS AI Mod build config
+# Build: gradlew build  (produces a jar to put in the game's mods/ folder)
+
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // ONNX Runtime for Java — policy network inference
+    implementation 'com.microsoft.onnxruntime:onnxruntime:1.18.0'
+}
+
+// The game + BaseMod + ModTheSpire jars must be available.
+// Symlink or copy them into lib/ :
+//   lib/desktop-1.0.jar   (from the game dir)
+//   lib/BaseMod.jar       (from Steam Workshop)
+//   lib/ModTheSpire.jar   (from Steam Workshop)
+def gameJar = file('lib/desktop-1.0.jar')
+def baseModJar = file('lib/BaseMod.jar')
+def modTheSpireJar = file('lib/ModTheSpire.jar')
+
+if (gameJar.exists()) {
+    compileOnly files(gameJar)
+}
+if (baseModJar.exists()) {
+    compileOnly files(baseModJar)
+}
+if (modTheSpireJar.exists()) {
+    compileOnly files(modTheSpireJar)
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['src/main/java']
+        resources.srcDirs = ['src/main/resources']
+    }
+}
+
+jar {
+    // bundle the ONNX model + runtime deps for a self-contained mod jar
+    from('src/main/resources') {
+        include '**/*.onnx'
+    }
+    // include the onnxruntime jar contents (shade) so the mod is self-contained
+    from configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA'
+    manifest {
+        attributes(
+            'Mod-Id': 'stsai',
+            'Mod-Name': 'STS AI Controller'
+        )
+    }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
